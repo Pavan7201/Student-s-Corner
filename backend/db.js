@@ -8,5 +8,6 @@ module.exports.connect = async () => {
   }
 
   await mongoose.connect(url);
+
   console.log("MongoDB connected successfully");
 };
