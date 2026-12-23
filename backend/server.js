@@ -13,7 +13,7 @@ const db = require("./db");
 const Registeruser = require('./models/model');
 const middleware = require('./middleware');
 
-const PORT = process.env.PORT || 80;
+const PORT = process.env.PORT || 5000;
 const app = express();
 // --- cors: help to connect github frontend to connect with backend hosted on Render.com ---- 
 app.use(cors({
@@ -22,11 +22,20 @@ app.use(cors({
     'http://localhost:3000'
   ],
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization']
+  allowedHeaders: ['Content-Type', 'Authorization', 'x-token']
 }));
 
 // --- Database Connection ---
-db.connect();
+db.connect()
+  .then(() => {
+    app.listen(PORT, () => {
+      console.log(`Server running on PORT ${PORT}`);
+    });
+  })
+  .catch((err) => {
+    console.error("Database connection failed:", err.message);
+    process.exit(1);
+  });
 
 // --- Middleware ---
 app.use(bodyParser.json({ limit: "500mb" }));
@@ -34,7 +43,7 @@ app.use(bodyParser.urlencoded({ extended: true, limit: "500mb" }));
 app.use(express.json());
 
 // --- API Routes ---
-app.use("/api", router);
+// app.use("/api", router);
 
 // --- SECURITY FIX: Hashed Passwords on Registration ---
 app.post('/register', async (req, res) => {
@@ -119,20 +128,20 @@ app.get('/myprofile', middleware, async (req, res) => {
 });
 
 const jobsRouter = require("./routers/jobs");
-app.use("/jobs", jobsRouter);
+// app.use("/jobs", jobsRouter);
 
 app.use("/uploads", express.static(path.join(__dirname, "/../uploads")));
 
-app.use(express.static(path.join(__dirname, "/../frontend/build")));
+// app.use(express.static(path.join(__dirname, "/../frontend/build")));
 
-app.get("*", (req, res) => {
-  try {
-    res.sendFile(path.join(`${__dirname}/../frontend/build/index.html`));
-  } catch (e) {
-    res.send("Welcome to stackoverflow clone");
-  }
-});
+// app.get("*", (req, res) => {
+//   try {
+//     res.sendFile(path.join(`${__dirname}/../frontend/build/index.html`));
+//   } catch (e) {
+//     res.send("Welcome to stackoverflow clone");
+//   }
+// });
 
-app.listen(PORT, () => {
-  console.log(`Stack Overflow Clone API is running on PORT No- ${PORT}`);
-});
+// app.listen(PORT, () => {
+//   console.log(`Stack Overflow Clone API is running on PORT No- ${PORT}`);
+// });
