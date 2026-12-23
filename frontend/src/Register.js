@@ -3,6 +3,7 @@ import axios from 'axios';
 import { Redirect } from 'react-router-dom';
 import Lottie from 'react-lottie';
 import styles from './Register.module.css';
+import API from './config/api';
 
 const ANIMATIONS = [
   require('./animation1.json'),
@@ -27,17 +28,24 @@ const Register = () => {
 
   const submitHandler = e => {
     e.preventDefault();
-    axios.post('/register', data).then(res => {
-      alert(res.data);
-      setData({
-        username: '',
-        email: '',
-        password: '',
-        confirmpassword: ''
-      });
-      setRedirectToLogin(true); // Set state to true to trigger redirection
+    axios.post(`${API}/register`, data)
+  .then(res => {
+    alert(res.data);
+    setData({
+      username: '',
+      email: '',
+      password: '',
+      confirmpassword: ''
     });
-  };
+    setRedirectToLogin(true);
+  })
+  .catch(error => {
+    alert(
+      error.response?.data || 
+      error.message || 
+      'Registration failed'
+    );
+  });
 
   const onAnimationComplete = () => {
     setCurrentAnimationIndex((prevIndex) =>
