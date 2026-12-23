@@ -29,12 +29,12 @@ jobs:
         working-directory: frontend
         run: npm ci --legacy-peer-deps
 
-      - - name: Build React application
-  working-directory: frontend
-  run: npm run build
-  env:
-    CI: false
-    REACT_APP_API_URL: ${{ secrets.REACT_APP_API_URL }}
+      - name: Build React application
+        working-directory: frontend
+        run: npm run build
+        env:
+        CI: false
+        REACT_APP_API_URL: ${{ secrets.REACT_APP_API_URL }}
 
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
