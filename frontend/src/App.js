@@ -64,7 +64,7 @@ function App() {
   return (
     <div className="App">
       <store.Provider value={[token, setToken]}>
-        <Router>
+        <Router basename={process.env.PUBLIC_URL}>
           <Header />
           <Switch>
             <Route exact path="/register" component={Register} />
