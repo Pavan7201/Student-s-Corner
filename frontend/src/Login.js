@@ -5,6 +5,7 @@ import { Redirect } from 'react-router';
 import styles from './Login.module.css';
 import { Link, useHistory } from 'react-router-dom';
 import Lottie from 'react-lottie';
+import API from './config/api';
 
 const ANIMATIONS = [
   require('./animation1.json'),
@@ -28,7 +29,7 @@ const Login = () => {
 
   const submitHandler = (e) => {
     e.preventDefault();
-    axios.post('/login', data).then(
+    axios.post(`${API}/login`, data).then(
       (res) => {
         setToken(res.data.token);
         history.push('/');
