@@ -15,6 +15,15 @@ const middleware = require('./middleware');
 
 const PORT = process.env.PORT || 80;
 const app = express();
+// --- cors: help to connect github frontend to connect with backend hosted on Render.com ---- 
+app.use(cors({
+  origin: [
+    'https://pavan7201.github.io',
+    'http://localhost:3000'
+  ],
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization']
+}));
 
 // --- Database Connection ---
 db.connect();
